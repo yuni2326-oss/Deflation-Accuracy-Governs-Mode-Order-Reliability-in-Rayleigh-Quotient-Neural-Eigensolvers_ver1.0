@@ -46,11 +46,13 @@ Regenerating results, rather than checking them:
 PYTHONPATH=. python -m eigen_benchmark.drivers.run_p1     # classical, minutes
 PYTHONPATH=. python -m eigen_benchmark.drivers.run_p3     # mpmath root-finding, ~20 min
 PYTHONPATH=. python -m eigen_benchmark.drivers.run_p1_neural   # GPU, hours
-PYTHONPATH=. python -m eigen_benchmark.drivers.render_paper --check   # tables vs data
+PYTHONPATH=. python -m eigen_benchmark.drivers.render_paper          # tables and figures
 ```
 
-`render_paper --check` reports whether the rendered tables still match the committed CSVs. It
-is the check that makes a stale number a build failure rather than a reading error.
+`render_paper` regenerates every table and figure from the committed CSVs. With the manuscript
+present it also injects them and, under `--check`, reports whether the committed tables still
+match the data — the check that makes a stale number a build failure rather than a reading
+error. Without the manuscript it renders and says so, which is what happens here.
 
 ## Precision
 

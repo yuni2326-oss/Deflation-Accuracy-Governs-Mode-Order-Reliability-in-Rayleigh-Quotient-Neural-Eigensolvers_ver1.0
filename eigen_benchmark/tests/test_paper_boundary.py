@@ -67,3 +67,16 @@ def test_no_test_writes_into_the_committed_data_directory():
                 if (lit and lit.startswith("docs/")) or name == "DATA":
                     bad.append(f"{f.name}:{node.lineno} {kw.arg}={lit or name}")
     assert not bad, "테스트가 커밋된 데이터에 쓴다: " + "; ".join(bad)
+
+
+def test_render_paper_says_what_is_missing_instead_of_raising(tmp_path, capsys):
+    """코드·데이터만 담은 배포본에는 원고가 없다. README가 안내하는 명령이 거기서
+    트레이스백으로 죽으면, 받은 사람은 아티팩트가 깨진 줄 안다 — 무엇이 없는지 말해야 한다."""
+    from eigen_benchmark.drivers import render_paper
+    r = render_paper.main(paper=str(tmp_path / "absent.md"),
+                          fig_dir=str(tmp_path / "fig"))
+    assert r["paper_present"] is False
+    assert r["drift"] is None
+    assert r["n_blocks"] > 0            # 표·그림은 원고 없이도 만들어진다
+    out = capsys.readouterr().out
+    assert "absent.md" in out and "not found" in out
