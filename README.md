@@ -17,7 +17,7 @@ eigen_benchmark/
   neural/      Rayleigh-quotient solvers, the sequential deflation arms, span diagnostics
   drivers/     one entry point per experiment; each writes a CSV and a JSON manifest
   render/      turns the committed CSVs into the paper's tables and figures
-  tests/       452 regression tests
+  tests/       the regression suite
 
 docs/_generated/data/paper2/    56 CSV, 21 JSONL (per-seed records), 8 NPZ, 36 manifests
 docs/_generated/fig/paper2/     the figures, regenerated from the same CSVs
@@ -36,9 +36,9 @@ pip install torch                                   # neural arms only
 PYTHONPATH=. python -m pytest eigen_benchmark/tests -q
 ```
 
-The suite runs against the committed data and needs no GPU. Tests that read the manuscript
-skip with a stated reason rather than fail — that is the only difference between this
-repository and the development tree.
+The suite runs against the committed data and needs no GPU. A handful of checks skip: those
+are the ones that read the manuscript, and they state that reason rather than fail. That is the
+only difference between this repository and the development tree.
 
 Regenerating results, rather than checking them:
 

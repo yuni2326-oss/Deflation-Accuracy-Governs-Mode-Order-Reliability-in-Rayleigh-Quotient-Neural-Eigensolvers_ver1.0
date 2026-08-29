@@ -80,3 +80,54 @@ def test_render_paper_says_what_is_missing_instead_of_raising(tmp_path, capsys):
     assert r["n_blocks"] > 0            # 표·그림은 원고 없이도 만들어진다
     out = capsys.readouterr().out
     assert "absent.md" in out and "not found" in out
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# README는 조용히 낡는다. 실제로 "torch·GPU 없음"이라 적힌 채 신경망 arm이 들어왔고,
+# 테스트 수는 117로 남아 있었으며, 완료된 계획 둘이 미완으로 표시돼 있었다.
+# 사람이 다시 읽어야만 발견되는 종류라, 기계로 확인 가능한 것만 고정한다.
+# ─────────────────────────────────────────────────────────────────────────────
+
+README = PKG / "README.md"
+
+
+def _readme():
+    return README.read_text(encoding="utf-8")
+
+
+def test_readme_lists_every_solver_module():
+    """새 모듈이 생겼는데 README가 모르면, 다음 사람은 그 모듈이 없는 줄 안다.
+    드라이버와 렌더러는 개수가 많아 디렉터리 단위로 적으므로 여기서 제외한다."""
+    t = _readme()
+    missing = []
+    for p in sorted(PKG.rglob("*.py")):
+        if "__pycache__" in p.parts or p.name == "__init__.py":
+            continue
+        rel = p.relative_to(PKG)
+        if rel.parts[0] in ("tests", "drivers", "render"):
+            continue
+        if p.stem not in t:
+            missing.append(str(rel))
+    assert not missing, f"README가 언급하지 않는 모듈: {missing}"
+
+
+def test_readme_names_every_deflation_arm():
+    from eigen_benchmark.render.tables import ARM_LABEL
+    t = _readme()
+    missing = [v for v in ARM_LABEL.values() if v.split(")")[0] + ")" not in t]
+    assert not missing, f"README에 없는 arm: {missing}"
+
+
+def test_readme_quotes_the_prespecified_constants_it_claims():
+    """사전등록값은 README가 인용하는 유일한 수치다. 코드와 어긋나면 둘 중 하나가 거짓이다."""
+    from eigen_benchmark import metrics
+    t = _readme()
+    for name, val in (("MAC_MIN", metrics.MAC_MIN), ("ELAM_MAX", metrics.ELAM_MAX)):
+        assert f"metrics.{name} = {val}" in t, f"{name}이 코드({val})와 다르게 적혀 있다"
+
+
+def test_readme_does_not_still_claim_the_package_is_torch_free():
+    """한때 사실이었고 지금은 아니다 — neural/이 생기면서 거짓이 됐다."""
+    t = _readme()
+    assert "torch·GPU 없음" not in t and "no torch" not in t.lower()
+    assert "neural/" in t
