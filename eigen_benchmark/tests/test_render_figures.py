@@ -57,7 +57,7 @@ def test_the_reliability_figure_separates_prespecified_from_extension():
     pre = {v["n_prespecified"] for v in s.values() if v["n_prespecified"]}
     assert pre == {10}, f"사전등록 격자 경계가 일관되지 않다: {pre}"
     src = open(figures.__file__, encoding="utf-8").read()
-    body = src[src.index("def fig1_mode_reliability"):]
+    body = src[src.index("def fig2_mode_reliability"):]
     body = body[:body.index("\ndef ", 1)]
     assert re.search(r"axvline|axvspan", body), "사전등록 경계 표시가 없다"
 

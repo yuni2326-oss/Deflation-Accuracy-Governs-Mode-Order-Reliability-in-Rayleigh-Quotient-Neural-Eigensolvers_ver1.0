@@ -82,7 +82,7 @@ def _reliability_series(data_dir: str = DATA_DIR) -> dict:
     return out
 
 
-def fig1_mode_reliability(data_dir: str = DATA_DIR, outdir: str = FIG_DIR) -> str:
+def fig2_mode_reliability(data_dir: str = DATA_DIR, outdir: str = FIG_DIR) -> str:
     """arm별 p_correct와 Wilson 구간. (a′)의 벽과 (b)·(b′)의 무벽이 한눈에.
 
     두 사영 arm은 모드 16까지 간다 — 본문의 주장이 거기까지이므로 그림도 거기까지다."""
@@ -111,10 +111,10 @@ def fig1_mode_reliability(data_dir: str = DATA_DIR, outdir: str = FIG_DIR) -> st
     ax.set_xticks(range(2, deepest + 1, 2))
     ax.grid(alpha=0.3)
     ax.legend(fontsize=7, loc="lower left", ncol=2)
-    return _save(fig, outdir, "fig1_mode_reliability.png")
+    return _save(fig, outdir, "fig2_mode_reliability.png")
 
 
-def fig2_error_vs_dof(data_dir: str = DATA_DIR, outdir: str = FIG_DIR) -> str:
+def fig3_error_vs_dof(data_dir: str = DATA_DIR, outdir: str = FIG_DIR) -> str:
     """P3 공통 약형식의 기저별 e_λ vs n_dof. 포화가 보이는 그림."""
     rows = _rows(data_dir, "p3_basis_study")
     kc = sorted({float(r["k_hat"]) for r in rows})[len(set(
@@ -136,10 +136,10 @@ def fig2_error_vs_dof(data_dir: str = DATA_DIR, outdir: str = FIG_DIR) -> str:
     ax.set_title(rf"P3, $\hat k$ = {kc:g}", fontsize=9)
     ax.grid(alpha=0.3, which="both")
     ax.legend(fontsize=7)
-    return _save(fig, outdir, "fig2_error_vs_dof.png")
+    return _save(fig, outdir, "fig3_error_vs_dof.png")
 
 
-def fig3_accuracy_cost_pareto(data_dir: str = DATA_DIR,
+def fig6_accuracy_cost_pareto(data_dir: str = DATA_DIR,
                               outdir: str = FIG_DIR) -> str:
     """정확도-대-비용 평면. 세 계열과 Pareto 전선 — 논문 §5.4의 그림."""
     rows = _rows(data_dir, "p1_classical_vs_neural")
@@ -169,7 +169,7 @@ def fig3_accuracy_cost_pareto(data_dir: str = DATA_DIR,
     ax.set_title("P1 mode 1: accuracy vs cost", fontsize=9)
     ax.grid(alpha=0.3, which="both")
     ax.legend(fontsize=7, loc="upper right")
-    return _save(fig, outdir, "fig3_accuracy_cost_pareto.png")
+    return _save(fig, outdir, "fig6_accuracy_cost_pareto.png")
 
 
 def fig4_conditioning(data_dir: str = DATA_DIR, outdir: str = FIG_DIR) -> str:
@@ -228,7 +228,7 @@ def fig5_rank_collapse(data_dir: str = DATA_DIR, outdir: str = FIG_DIR) -> str:
     return _save(fig, outdir, "fig5_rank_collapse.png")
 
 
-def fig6_spacetime_negative(data_dir: str = DATA_DIR, outdir: str = FIG_DIR) -> str:
+def fig7_spacetime_negative(data_dir: str = DATA_DIR, outdir: str = FIG_DIR) -> str:
     """(g) 잔차와 고유값 오차의 역상관 — 이 논문에서 가장 선명한 귀속 그림."""
     rows = _rows(data_dir, "p1_spacetime")
     g = {}
@@ -249,7 +249,7 @@ def fig6_spacetime_negative(data_dir: str = DATA_DIR, outdir: str = FIG_DIR) -> 
                  fontsize=9)
     ax.grid(alpha=0.3, which="both")
     ax.legend(fontsize=7)
-    return _save(fig, outdir, "fig6_spacetime_negative.png")
+    return _save(fig, outdir, "fig7_spacetime_negative.png")
 
 
 def fig1_benchmark_problems(data_dir: str = DATA_DIR, outdir: str = FIG_DIR) -> str:
@@ -276,9 +276,9 @@ def fig1_benchmark_problems(data_dir: str = DATA_DIR, outdir: str = FIG_DIR) -> 
 
 
 ALL = {"fig1_benchmark_problems": fig1_benchmark_problems,
-       "fig1_mode_reliability": fig1_mode_reliability,
-       "fig2_error_vs_dof": fig2_error_vs_dof,
-       "fig3_accuracy_cost_pareto": fig3_accuracy_cost_pareto,
+       "fig2_mode_reliability": fig2_mode_reliability,
+       "fig3_error_vs_dof": fig3_error_vs_dof,
+       "fig6_accuracy_cost_pareto": fig6_accuracy_cost_pareto,
        "fig4_conditioning": fig4_conditioning,
        "fig5_rank_collapse": fig5_rank_collapse,
-       "fig6_spacetime_negative": fig6_spacetime_negative}
+       "fig7_spacetime_negative": fig7_spacetime_negative}

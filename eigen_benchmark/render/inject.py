@@ -37,9 +37,9 @@ TABLES = {
 
 # **그림 번호도 본문 등장 순서다**(이전 판은 1,2,4,5,3,6으로 나왔다).
 FIGURE_ORDER = ("fig1_benchmark_problems",
-                "fig1_mode_reliability", "fig2_error_vs_dof", "fig4_conditioning",
-                "fig5_rank_collapse", "fig3_accuracy_cost_pareto",
-                "fig6_spacetime_negative")
+                "fig2_mode_reliability", "fig3_error_vs_dof", "fig4_conditioning",
+                "fig5_rank_collapse", "fig6_accuracy_cost_pareto",
+                "fig7_spacetime_negative")
 
 FIGURE_CAPTION = {
     "fig1_benchmark_problems":
@@ -54,7 +54,7 @@ FIGURE_CAPTION = {
         "boundary, re-entrant corner (mode 1 shown). All displayed fields are computed "
         "from the stated equations; the figure is illustrative and no quantitative claim "
         "is read from it.",
-    "fig1_mode_reliability":
+    "fig2_mode_reliability":
         "Mode-order reliability on P1. Diagonal-approximation projection (a′) holds "
         "1.00 through mode 2 and drops to 0.00 from mode 3 on; the two exact-projection "
         "routes (b) and (b′) show no such wall anywhere, and the extension carries them "
@@ -65,11 +65,11 @@ FIGURE_CAPTION = {
         "and the modes beyond 10 were added in revision, and the two projection arms "
         "reproduce the pre-specified cells exactly where the two overlap, which is why "
         "they are drawn as one curve each.",
-    "fig2_error_vs_dof":
+    "fig3_error_vs_dof":
         "Convergence on the common P3 weak form. The C¹ global bases saturate at a "
         "fixed error because the jump term vanishes identically for them, so refining "
         "the space cannot help — an e_approx floor, not an algebraic one.",
-    "fig3_accuracy_cost_pareto":
+    "fig6_accuracy_cost_pareto":
         "Accuracy against cost on P1 mode 1. The three families occupy separate regions: "
         "the classical points sit both to the left of and below every neural point, i.e. "
         "cheaper and more accurate at once. The ratios are not restated here; they are in "
@@ -83,7 +83,7 @@ FIGURE_CAPTION = {
         "separate-net basis (d) never attains its nominal dimension at any tolerance, "
         "while the shared-trunk subspace (e) retains full rank; both are heavily "
         "correlated, so collinearity alone does not separate them.",
-    "fig6_spacetime_negative":
+    "fig7_spacetime_negative":
         "Space–time PINN on P1. Lengthening the time window lowers the PDE residual while "
         "the eigenvalue error rises: the objective is not the quantity of interest. The bin "
         "curve is the estimator's resolution, not an error floor — the record length is "
