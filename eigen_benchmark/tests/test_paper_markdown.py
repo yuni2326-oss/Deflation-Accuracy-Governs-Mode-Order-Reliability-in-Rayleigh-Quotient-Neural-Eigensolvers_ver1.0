@@ -292,7 +292,7 @@ def test_paper_body_is_ascii_prose():
     assert not bad, bad[:3]
 
 
-def test_cost_conversion_factor_is_gone_from_the_manuscript():
+def test_cost_conversion_factor_was_replaced_by_direct_measurement():
     """환산계수는 같은 기계에서 2.53·3.80·7.82로 나왔다 — 헤드라인을 실을 수 없다.
     본문이 그 사실과 직접 측정으로 바꾼 것을 밝혀야 한다."""
     t = flat()

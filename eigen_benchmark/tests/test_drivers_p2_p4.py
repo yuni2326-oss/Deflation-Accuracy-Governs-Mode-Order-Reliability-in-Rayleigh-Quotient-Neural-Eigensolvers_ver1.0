@@ -85,7 +85,7 @@ def test_p4_convergence_times_each_grid_separately(tmp_path):
         assert secs == sorted(secs), f"격자를 키웠는데 시간이 줄었다: {v}"
 
 
-def test_no_csv_field_that_reaches_the_manuscript_contains_non_ascii_prose():
+def test_no_csv_field_that_reaches_a_rendered_table_contains_non_ascii_prose():
     """논문은 영문이다. 표의 note·reference 같은 문자열 열은 그대로 인쇄되므로
     한국어가 섞이면 원고에 박힌다 — 실제로 Table 7에 그렇게 들어갔다."""
     import csv
