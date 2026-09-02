@@ -4,9 +4,6 @@ Code and data for the benchmark study. This repository is the computational arti
 solver package, every committed result it produced, and the regression suite that checks the
 two against each other.
 
-**The manuscript is not in this repository.** It is under review. What is here is everything
-needed to re-derive the numbers it reports.
-
 ## What is in here
 
 ```
@@ -16,7 +13,7 @@ eigen_benchmark/
   bases/       classical trial spaces (B-spline, Legendre, Chebyshev, monomial, Hermite FEM)
   neural/      Rayleigh-quotient solvers, the sequential deflation arms, span diagnostics
   drivers/     one entry point per experiment; each writes a CSV and a JSON manifest
-  render/      turns the committed CSVs into the paper's tables and figures
+  render/      turns the committed CSVs into tables and figures
   tests/       the regression suite
 
 docs/_generated/data/paper2/    56 CSV, 21 JSONL (per-seed records), 8 NPZ, 36 manifests
@@ -36,9 +33,8 @@ pip install torch                                   # neural arms only
 PYTHONPATH=. python -m pytest eigen_benchmark/tests -q
 ```
 
-The suite runs against the committed data and needs no GPU. A handful of checks skip: those
-are the ones that read the manuscript, and they state that reason rather than fail. That is the
-only difference between this repository and the development tree.
+The suite runs against the committed data and needs no GPU. A handful of checks skip rather
+than fail, each stating why.
 
 Regenerating results, rather than checking them:
 
@@ -49,10 +45,8 @@ PYTHONPATH=. python -m eigen_benchmark.drivers.run_p1_neural   # GPU, hours
 PYTHONPATH=. python -m eigen_benchmark.drivers.render_paper          # tables and figures
 ```
 
-`render_paper` regenerates every table and figure from the committed CSVs. With the manuscript
-present it also injects them and, under `--check`, reports whether the committed tables still
-match the data — the check that makes a stale number a build failure rather than a reading
-error. Without the manuscript it renders and says so, which is what happens here.
+`render_paper` regenerates every table and figure from the committed CSVs, and reports what it
+did.
 
 ## Precision
 

@@ -24,8 +24,7 @@ def main(paper: str = PAPER, data_dir: str = tables.DATA_DIR,
         # 원고가 없는 상황은 그 배포본에서만 생긴다. 나머지 콘솔 출력은 한국어 그대로.
         print(f"[render_paper] {paper} not found: rendered {len(blocks)} table "
               f"and figure blocks into {fig_dir}, and skipped injection and the "
-              "drift check. This is expected in the code-and-data distribution, "
-              "which does not carry the manuscript.")
+              "drift check.")
         return {"paper": paper, "paper_present": False, "drift": None,
                 "n_blocks": len(blocks)}
     with open(paper, encoding="utf-8") as f:
